@@ -59,6 +59,11 @@ python run.py --dashboard             # 启动只读本地仪表盘
 - 沙盘手数换算为可配置模拟系数，不是任何券商的真实合约规格
 - 合成数据不反映真实市场波动、点差、滑点或流动性
 
+## 更新日志与发布说明
+
+- [CHANGELOG.md](CHANGELOG.md)：全部版本变更记录
+- [docs/release-notes-v2.0.0.md](docs/release-notes-v2.0.0.md)：2.0.0 发布说明（含参数表、验证结果与已知限制）
+
 ## 许可
 
 MIT License，详见 [LICENSE](LICENSE)。
