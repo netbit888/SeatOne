@@ -28,13 +28,19 @@
 
 ## 分发资产
 
-| 资产 | 说明 |
-|---|---|
-| `SeatOne-Setup-2.0.1.exe` | 安装器，简体中文、免管理员、默认装到 `%LOCALAPPDATA%\Programs\SeatOne` |
-| `SeatOne.exe` | 单文件 exe，免 Python 环境 |
-| `SeatOne-Portable-2.0.1.zip` | 便携包（exe + README + LICENSE） |
+| 资产 | 大小 | 说明 |
+|---|---|---|
+| `SeatOne-Setup-2.0.1.exe` | 10,004,578 字节 | 安装器，简体中文、免管理员、默认装到 `%LOCALAPPDATA%\Programs\SeatOne` |
+| `SeatOne.exe` | 8,186,960 字节 | 单文件 exe，免 Python 环境 |
+| `SeatOne-Portable-2.0.1.zip` | 8,007,493 字节 | 便携包（exe + README + LICENSE） |
 
-SHA256 以 Release 页面附表为准。
+SHA256：
+
+```text
+6dc2f8571a7f0b8532a1961b9b38eb8a92ccf1ec746f7365b7066654e844d5c5 *SeatOne-Setup-2.0.1.exe
+5e8cb08c6db74584ce14a602b61ee0a63ce04295867f9fa62e1fca2917e8208f *SeatOne.exe
+252b5a25f7595981728d003aab020fb1df3577b098583fd542e71419f6aaecc3 *SeatOne-Portable-2.0.1.zip
+```
 
 ## 升级说明
 
