@@ -32,9 +32,9 @@ python run.py --demo --steps 120      # 合成数据回放，输出 JSON 摘要
 python run.py --dashboard             # 启动只读本地仪表盘
 ```
 
-单测：`python -m unittest discover -s tests -v`（9 项，纯标准库 + 合成数据）。
+单测：`python -m unittest discover -s tests -v`（11 项，纯标准库 + 合成数据）。
 
-桌面版从 Releases 下载 `SeatOne-Setup-2.0.0.exe` 或 `SeatOne.exe`，安装器默认装到 `%LOCALAPPDATA%\Programs\SeatOne`，免管理员权限，卸载保留账本目录。
+桌面版从 Releases 下载 `SeatOne-Setup-2.0.1.exe` 或 `SeatOne.exe`，安装器默认装到 `%LOCALAPPDATA%\Programs\SeatOne`，免管理员权限，卸载保留账本目录。
 
 ## 规格来源与离线映射
 
@@ -63,6 +63,7 @@ python run.py --dashboard             # 启动只读本地仪表盘
 
 - [CHANGELOG.md](CHANGELOG.md)：全部版本变更记录
 - [docs/release-notes-v2.0.0.md](docs/release-notes-v2.0.0.md)：2.0.0 发布说明（含参数表、验证结果与已知限制）
+- [docs/release-notes-v2.0.1.md](docs/release-notes-v2.0.1.md)：2.0.1 修复说明（仪表盘 `/api/state` 异常）
 
 ## 许可
 

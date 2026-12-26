@@ -4,6 +4,8 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.request
+import json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -118,6 +120,29 @@ class TestOrchestratorAndReview(unittest.TestCase):
         self.assertEqual(account_grades([p])["综合"], "F")
         self.assertGreater(score_trade(p), 0)
         self.assertIn("session-00", split_sessions([p]))
+
+
+class TestDashboard(unittest.TestCase):
+    def test_state_api_serves_json(self):
+        """回归：/api/state 不得因 state 为字典被调用而断开连接。"""
+        from seatone.dashboard import Dashboard, state_payload
+        result = OfflineOrchestrator(SyntheticMarket()).run_synthetic(steps=30)
+        port = Dashboard(state_payload(result)).start()
+        with urllib.request.urlopen("http://127.0.0.1:%d/api/state" % port, timeout=5) as r:
+            self.assertEqual(r.status, 200)
+            body = json.loads(r.read().decode("utf-8"))
+        self.assertEqual(body["source"], "SYNTHETIC")
+        self.assertEqual(body["records"], 30)
+        self.assertEqual(body["app_name"], "SeatOne")
+        self.assertIn("sessions", body)
+
+    def test_state_accepts_callable(self):
+        from seatone.dashboard import Dashboard
+        import json as _json
+        data = {"source": "SYNTHETIC", "records": 1}
+        port = Dashboard(lambda: data).start()
+        with urllib.request.urlopen("http://127.0.0.1:%d/api/state" % port, timeout=5) as r:
+            self.assertEqual(_json.loads(r.read().decode("utf-8")), data)
 
 
 if __name__ == "__main__":

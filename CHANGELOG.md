@@ -2,6 +2,25 @@
 
 本文件记录 SeatOne 各版本的主要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [2.0.1] — 2026-12-26
+
+修复 2.0.0 仪表盘数据接口运行时错误。
+
+### 修复
+
+- **仪表盘 `/api/state` 断连**（`seatone/dashboard.py`）：`Dashboard` 把传入的状态字典当函数调用，触发 `TypeError: 'dict' object is not callable`，请求线程异常退出，页面只能加载静态外壳、数据为空。现同时支持固定快照字典与返回最新状态的回调。
+- **回归测试**（`tests/test_core.py`）：新增 2 项仪表盘测试——真实 HTTP 请求 `/api/state` 返回 200 与合法 JSON；回调形式状态可用。单测总数 9 → 11。
+
+### 验证记录
+
+- `python -m unittest discover -s tests -v`：11 项全部通过
+- `python run.py --selftest`：通过（version 2.0.1）
+- 打包 exe 仪表盘 `/` 与 `/api/state` 实测均返回 200
+
+### 升级说明
+
+2.0.0 用户直接覆盖安装 2.0.1 即可，无需卸载或迁移数据。
+
 ## [2.0.0] — 2026-12-26
 
 首个独立仓库版本，按「约束驱动交付范式」全新架构重写：只保留功能规格，不复用旧项目代码。纯 Python 标准库、严格离线、零付费 API、零实盘连接。
@@ -52,4 +71,5 @@
 
 2.0.0 之前的版本位于旧仓库 [`netbit888/ai-quant-agent`](https://github.com/netbit888/ai-quant-agent)（最高版本 1.5.45），不在本仓库的更新日志范围内。
 
+[2.0.1]: https://github.com/netbit888/SeatOne/releases/tag/v2.0.1
 [2.0.0]: https://github.com/netbit888/SeatOne/releases/tag/v2.0.0

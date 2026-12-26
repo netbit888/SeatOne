@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Dict
+from typing import Callable, Dict, Union
 
 from .version import APP_NAME, APP_NAME_ZH, APP_VERSION
 
@@ -45,8 +45,13 @@ load();setInterval(load,3000);
 
 
 class Dashboard:
-    def __init__(self, state: Dict):
-        self.state = state
+    def __init__(self, state: Union[Dict, Callable[[], Dict]]):
+        # 兼容两种传参：固定快照字典或每次请求取最新状态的回调。
+        if callable(state):
+            self.state = state
+        else:
+            snapshot = state
+            self.state = lambda: snapshot
 
     def start(self) -> int:
         outer = self
