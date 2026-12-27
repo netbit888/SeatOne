@@ -92,5 +92,6 @@
 
 2.0.0 之前的版本位于旧仓库 [`netbit888/ai-quant-agent`](https://github.com/netbit888/ai-quant-agent)（最高版本 1.5.45），不在本仓库的更新日志范围内。
 
+[2.0.2]: https://github.com/netbit888/SeatOne/releases/tag/v2.0.2
 [2.0.1]: https://github.com/netbit888/SeatOne/releases/tag/v2.0.1
 [2.0.0]: https://github.com/netbit888/SeatOne/releases/tag/v2.0.0
