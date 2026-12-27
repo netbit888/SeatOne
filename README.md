@@ -64,6 +64,7 @@ python run.py --dashboard             # 启动只读本地仪表盘
 - [CHANGELOG.md](CHANGELOG.md)：全部版本变更记录
 - [docs/release-notes-v2.0.0.md](docs/release-notes-v2.0.0.md)：2.0.0 发布说明（含参数表、验证结果与已知限制）
 - [docs/release-notes-v2.0.1.md](docs/release-notes-v2.0.1.md)：2.0.1 修复说明（仪表盘 `/api/state` 异常）
+- [docs/release-notes-v2.0.2.md](docs/release-notes-v2.0.2.md)：2.0.2 修复说明（账户六维复盘评级、资产大小与 SHA256）
 
 ## 许可
 
