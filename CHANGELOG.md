@@ -2,6 +2,27 @@
 
 本文件记录 SeatOne 各版本的主要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循语义化版本。
 
+## [2.0.2] — 2026-12-27
+
+修复账户六维复盘评级的运行时缺陷。
+
+### 修复
+
+- **六维评级崩溃**（`seatone/review.py`）：`account_grades` 对 float 列表 `pnls` 误用 `p.pnl`，导致 `AttributeError`，六维评级函数不可用。现按元素值 `x` 计算风险分。
+- **综合评级取反**（`seatone/review.py`）：`order` 为 A=0…F=5，原用 `min` 实际取到最好维度，与「六维取最差项」规格相反；现改为 `max`。
+- **回归测试**（`tests/test_core.py`）：新增 `test_account_grades_six_dimensions_worst`，覆盖高波动组（综合 F）与稳定小样本组（综合 E）两组断言。单测总数 11 → 12。
+
+### 验证记录
+
+- `python -m unittest discover -s tests -v`：12 项全部通过
+- `python run.py --selftest`：通过（version 2.0.2）
+- 30 分钟合成回放（30 根 M1）：11 开 11 平、+9.481 USD；程序输出六维 `B / D / F / A / A / C`，综合 `F`
+- 重新构建单文件 `SeatOne.exe`、便携包与 Inno Setup 安装器，打包产物自检与仪表盘接口通过
+
+### 升级说明
+
+2.0.1 用户直接覆盖安装 2.0.2 即可，无需卸载或迁移数据；交易规则、参数与离线边界均未变化。
+
 ## [2.0.1] — 2026-12-26
 
 修复 2.0.0 仪表盘数据接口运行时错误。

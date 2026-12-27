@@ -1,7 +1,7 @@
 ; SeatOne 离线交易台安装脚本（Inno Setup 6）
 #define MyAppName "SeatOne"
 #define MyAppNameZh "SeatOne 离线交易台"
-#define MyAppVersion "2.0.1"
+#define MyAppVersion "2.0.2"
 #define MyAppPublisher "SeatOne"
 #define MyAppExeName "SeatOne.exe"
 #define MyAppId "{{671459B1-F57B-45A1-9567-CFC07C196298}"

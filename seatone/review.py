@@ -103,7 +103,7 @@ def account_grades(positions: List[Position], balance: float = 1000.0) -> Dict[s
     breakeven = 1.0 / (1.0 + payoff) if payoff > 0 else 1.0
     std = statistics.pstdev(pnls) if n > 1 else 0.0
     stability = max(0.0, 50.0 - std * 10)
-    risk = max(0.0, 100.0 - sum(abs(min(0.0, p.pnl)) / max(1.0, balance) * 100 for p in pnls) / n * 20)
+    risk = max(0.0, 100.0 - sum(abs(min(0.0, x)) / max(1.0, balance) * 100 for x in pnls) / n * 20)
     discipline = statistics.mean(score_trade(p, balance) for p in positions)
     sample = min(100.0, n * 5.0)
     grades = {
@@ -115,5 +115,5 @@ def account_grades(positions: List[Position], balance: float = 1000.0) -> Dict[s
         "样本": _grade(sample),
     }
     order = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "F": 5}
-    grades["综合"] = min(grades.values(), key=lambda g: order[g])
+    grades["综合"] = max(grades.values(), key=lambda g: order[g])
     return grades

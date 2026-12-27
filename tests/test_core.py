@@ -121,6 +121,24 @@ class TestOrchestratorAndReview(unittest.TestCase):
         self.assertGreater(score_trade(p), 0)
         self.assertIn("session-00", split_sessions([p]))
 
+    def test_account_grades_six_dimensions_worst(self):
+        """回归：六维评级不得因 pnl 为 float 列表崩溃，且综合须取最差维度。"""
+        def pos(ticket, pnl):
+            return Position(ticket=ticket, symbol="XAUUSDm", direction=1, lot=0.01,
+                            entry_price=2400.0, entry_ts=1000, sl=2397.0, tp=None,
+                            regime="range", close_price=2400.0 + pnl,
+                            close_ts=1600, close_reason="take_profit", pnl=pnl)
+
+        volatile = [pos(i, v) for i, v in enumerate([20.0, -20.0, 20.0, -20.0, 1.0], 1)]
+        g1 = account_grades(volatile)
+        self.assertEqual(set(g1), {"期望", "盈亏平衡边际", "稳定性", "风险", "纪律", "样本", "综合"})
+        self.assertEqual(g1["稳定性"], "F")
+        self.assertEqual(g1["综合"], "F")
+
+        steady = [pos(i, 1.0) for i in range(1, 6)]
+        g2 = account_grades(steady)
+        self.assertEqual(g2["综合"], "E")  # 样本 5 笔 -> 25 分 -> E，为六维最差
+
 
 class TestDashboard(unittest.TestCase):
     def test_state_api_serves_json(self):

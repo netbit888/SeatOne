@@ -34,7 +34,7 @@ python run.py --dashboard             # 启动只读本地仪表盘
 
 单测：`python -m unittest discover -s tests -v`（11 项，纯标准库 + 合成数据）。
 
-桌面版从 Releases 下载 `SeatOne-Setup-2.0.1.exe` 或 `SeatOne.exe`，安装器默认装到 `%LOCALAPPDATA%\Programs\SeatOne`，免管理员权限，卸载保留账本目录。
+桌面版使用 `dist/SeatOne-Setup-2.0.2.exe`（安装器）或 `dist/SeatOne.exe`（单文件免安装）；安装器默认装到 `%LOCALAPPDATA%\Programs\SeatOne`，免管理员权限，卸载保留账本目录。
 
 ## 规格来源与离线映射
 
